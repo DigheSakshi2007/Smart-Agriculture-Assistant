@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <h1>Smart Crop Dashboard</h1>
+        <p>Search fruits and vegetables to explore plant information, diseases, and crop growth details.</p>
+    </div>
+</section>
+
+<section class="search-panel">
+    <form method="GET" action="{{ url_for('dashboard') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search plant or disease...">
+        <select name="category">
+            <option value="all" {% if category == 'all' %}selected{% endif %}>All</option>
+            <option value="vegetable" {% if category == 'vegetable' %}selected{% endif %}>Vegetables</option>
+            <option value="fruit" {% if category == 'fruit' %}selected{% endif %}>Fruits</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="card-grid">
+    {% for plant in plants %}
+        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="plant-card">
+            <img src="{{ plant.image_url }}" alt="{{ plant.name }}">
+            <div class="plant-card-body">
+                <div class="badge">{{ plant.category|title }}</div>
+                <h3>{{ plant.name }}</h3>
+                <p>{{ plant.description }}</p>
+                <span>View Details</span>
+            </div>
+        </a>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+{% block title %}{{ plant.name }} Details{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <div class="detail-image-box">
+        <img src="{{ plant.image_url }}" alt="{{ plant.name }}">
+    </div>
+    <div class="detail-content">
+        <div class="detail-header">
+            <h1>{{ plant.name }}</h1>
+            <span class="badge detail-badge">{{ plant.category|title }}</span>
+        </div>
+
+        <p class="scientific-name"><strong>Scientific Name:</strong> {{ plant.scientific_name }}</p>
+        <p>{{ plant.description }}</p>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <h4>Common Disease</h4>
+                <p>{{ plant.disease }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Disease Details</h4>
+                <p>{{ plant.disease_details }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Growth Duration</h4>
+                <p>{{ plant.growth_duration }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Sowing Period</h4>
+                <p>{{ plant.sowing_period }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Harvest Period</h4>
+                <p>{{ plant.harvest_period }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Climate</h4>
+                <p>{{ plant.climate }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Soil Type</h4>
+                <p>{{ plant.soil_type }}</p>
+            </div>
+            <div class="info-item">
+                <h4>Fertilizer</h4>
+                <p>{{ plant.fertilizer }}</p>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{{ url_for('dashboard') }}" class="secondary-btn">Back to Dashboard</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

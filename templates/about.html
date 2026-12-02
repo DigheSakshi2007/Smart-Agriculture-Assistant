@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-card about-section">
+    <h2>About Smart Agriculture System</h2>
+    <p>This intelligent agriculture dashboard is designed to support farmers, growers, and students in understanding crop health, plant growth stages, and disease management in a simple and structured way.</p>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <h3>1. Crop Search</h3>
+            <p>Users can search fruits and vegetables by name or disease pattern and get relevant crop information quickly.</p>
+        </div>
+        <div class="about-card">
+            <h3>2. Plant Details</h3>
+            <p>Each crop page displays disease, growth duration, sowing period, harvest period, climate, soil, and fertilizer details.</p>
+        </div>
+        <div class="about-card">
+            <h3>3. Disease Detection</h3>
+            <p>पानाचा फोटो अपलोड केल्यानंतर स्थानिक LiteRT AI मॉडेल तीन संभाव्य रोगांचे पर्यायी अंदाज आणि प्राथमिक काळजीची माहिती मराठीत देते. हे अंदाज आहेत; अंतिम निदानासाठी कृषी तज्ज्ञांचा सल्ला घ्या.</p>
+        </div>
+        <div class="about-card">
+            <h3>4. Smart Reminder</h3>
+            <p>It helps users take early action, reduce plant loss, and improve productivity through timely care suggestions.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

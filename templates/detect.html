@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block title %}पीक रोग माहिती{% endblock %}
+{% block content %}
+<section class="page-card detect-box">
+    <h2>फोटोवरून पीक रोग तपासणी</h2>
+    <p class="section-tip">पानाचा स्पष्ट, जवळून घेतलेला फोटो अपलोड करा. AI मॉडेल फोटोतील लक्षणे तपासून तीन संभाव्य पर्याय मराठीत दाखवेल.</p>
+    <p class="diagnosis-notice"><strong>महत्त्वाचे:</strong> हे स्थानिक AI मॉडेल आहे. फोटो बाहेरील सेवेकडे पाठवला किंवा साठवला जात नाही. दाखवलेले पर्याय एकाच वेळी असलेले रोग नसून मॉडेलचे पर्यायी अंदाज आहेत. हे मॉडेल १४ प्रकारच्या पिकांवर प्रशिक्षित आहे; अचूक निदानासाठी कृषी तज्ज्ञांचा सल्ला घ्या.</p>
+
+    <form method="POST" class="detect-form" enctype="multipart/form-data">
+        <label class="image-upload" for="plant-image">
+            <span>पानाचा फोटो निवडा (JPG किंवा PNG, कमाल 8 MB)</span>
+            <input id="plant-image" type="file" name="image" accept="image/jpeg,image/png" required>
+        </label>
+        <button type="submit">फोटोचे AI विश्लेषण करा</button>
+    </form>
+
+    {% if message %}
+        <div class="prediction-box" role="status">{{ message }}</div>
+    {% endif %}
+
+    {% if predictions %}
+        <section class="prediction-results" aria-live="polite">
+            <h3>फोटोतील लक्षणांशी जुळणारे पर्यायी अंदाज</h3>
+            <div class="diagnosis-grid">
+                {% for prediction in predictions %}
+                    <article class="prediction-box">
+                        <h4>{{ prediction.name }}</h4>
+                        <p><strong>पीक:</strong> {{ prediction.crop }}</p>
+                        <p><strong>मॉडेलचा अंदाज:</strong> {{ prediction.confidence }}%</p>
+                        <p><strong>माहिती:</strong> {{ prediction.information }}</p>
+                        <p><strong>काळजी:</strong> {{ prediction.care }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="section-tip">टक्केवारी ही मॉडेलची गुणसंख्या आहे; ती खात्रीशीर शक्यता नाही. रोगाचा प्रसार किंवा उपचार ठरवण्यापूर्वी पिकाची प्रत्यक्ष तपासणी करा.</p>
+        </section>
+    {% endif %}
+</section>
+{% endblock %}

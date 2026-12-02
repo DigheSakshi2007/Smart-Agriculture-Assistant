@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="page-card contact-section">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+        <div>
+            <p><strong>Email:</strong> support@smartagri.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Address:</strong> Smart Agriculture Research Center, Pune, Maharashtra, India</p>
+            <p><strong>Working Hours:</strong> Monday to Saturday, 9:00 AM to 6:00 PM</p>
+        </div>
+        <form class="contact-form">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Your email">
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message here"></textarea>
+
+            <button type="button">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
